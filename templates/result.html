@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Results & Recommendations</h2>
+<div class="card">
+  {% if message %}
+    <p>{{ message }}</p>
+  {% else %}
+    <p class="muted">Run your model here or plug in your prediction endpoint. This page is wired and ready to display results.</p>
+  {% endif %}
+  <div class="grid two compact">
+    <div>
+      <h4>Suggested Offer</h4>
+      <ul class="pill-list">
+        <li>5G Unlimited</li>
+        <li>International Pack</li>
+        <li>Family Add-on</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Next Best Actions</h4>
+      <ol>
+        <li>Prioritize top decile customers by score</li>
+        <li>Call window: 10:00–13:00 local</li>
+        <li>Script: reinforce data usage benefits</li>
+      </ol>
+    </div>
+  </div>
+</div>
+{% endblock %}

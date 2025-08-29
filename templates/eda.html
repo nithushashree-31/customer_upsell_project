@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Exploratory Data Analysis</h2>
+<p class="muted">Charts are auto-generated after you upload a CSV. Until then, placeholders are shown.</p>
+<div class="grid three">
+  <div class="card img-card"><img src="{{ charts['histogram'] }}" alt="Histogram"></div>
+  <div class="card img-card"><img src="{{ charts['boxplot'] }}" alt="Boxplot"></div>
+  <div class="card img-card"><img src="{{ charts['scatterplot'] }}" alt="Scatterplot"></div>
+  <div class="card img-card"><img src="{{ charts['heatmap'] }}" alt="Heatmap"></div>
+  <div class="card img-card"><img src="{{ charts['bar_chart'] }}" alt="Bar chart"></div>
+  <div class="card img-card"><img src="{{ charts['lineplot'] }}" alt="Line plot"></div>
+</div>
+{% endblock %}

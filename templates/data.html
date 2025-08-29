@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Data Workspace</h2>
+<div class="grid two">
+  <div class="card">
+    <h3>Upload your file</h3>
+    <form method="POST" enctype="multipart/form-data" class="upload-form">
+      <label class="file-input">
+        <input type="file" name="file" id="fileInput" accept=".csv" onchange="updateFileName()" />
+        <span id="fileName">No file chosen</span>
+        <button type="button" class="btn btn-light" onclick="document.getElementById('fileInput').click()">Choose File</button>
+      </label>
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Upload</button>
+        {% if csv_path %}<a class="btn btn-ghost" href="{{ url_for('uploaded_file', filename=csv_path.split('/')[-1]) }}" target="_blank">Download Uploaded</a>{% endif %}
+      </div>
+      <p class="hint">Accepted format: CSV</p>
+    </form>
+    <div class="toolbar">
+      <a class="btn btn-outline" href="{{ url_for('data_page') }}">Refresh</a>
+      <a class="btn btn-outline" href="#structure">Data Structure</a>
+    </div>
+  </div>
+
+  <div class="card" id="structure">
+    <h3>Data Structure</h3>
+    {% if columns %}
+      <ul class="pill-list">
+        {% for c in columns %}<li>{{ c }}</li>{% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">Upload a CSV to see detected columns.</p>
+    {% endif %}
+  </div>
+</div>
+
+<div class="grid two">
+  <div class="card">
+    <h3>Preview (Top 20 rows)</h3>
+    {% if df_head_html %}
+      <div class="table-wrap">{{ df_head_html|safe }}</div>
+    {% else %}
+      <p class="muted">No data yet. Upload a CSV to preview.</p>
+    {% endif %}
+  </div>
+  <div class="card">
+    <h3>Summary Statistics</h3>
+    {% if summary_html %}
+      <div class="table-wrap">{{ summary_html|safe }}</div>
+    {% else %}
+      <p class="muted">Upload data to view statistics.</p>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card">
+  <h3>Pandas Info</h3>
+  {% if df_info %}
+  <pre class="code">{{ df_info }}</pre>
+  {% else %}
+  <p class="muted">Upload data to view dataframe info.</p>
+  {% endif %}
+</div>
+{% endblock %}
